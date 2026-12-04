@@ -1,5 +1,21 @@
-# Udvikler-vejledning 
+# Udvikler-vejledning
 ---
+
+## 0. Forudsætninger
+Kontrollér følgende, før du går i gang:
+
+| Behov            | Krav                                                                 |
+|------------------|----------------------------------------------------------------------|
+| **JDK**          | **Version 25**                                                       |
+| **Maven**        | 3.9 eller nyere                                                      |
+| **Docker**       | Docker med Docker Compose, og Docker skal være startet               |
+| **Ledige porte** | `80`, `3306`, `3307`, `8080`, `8081` og `5005` (kun til fejlsøgning) |
+
+`mvn -v` viser, hvilken JDK Maven bruger. Hvis det ikke er JDK 25, så peg `JAVA_HOME` på en JDK 25 for den aktuelle
+kørsel.
+
+Både integrationstests (Afsnit 1) og komponenten (Afsnit 2) bruger port 8080, 3306 og 3307.
+
 ## 1. Byg og test
 
 Eksekvering af test med fungerende debugging:\
@@ -24,8 +40,8 @@ Følg nedenstående trin for at starte *Klausuleret Tilskud – Valideringskompo
 
 2. Kontrollér, at du har adgang til nødvendige Docker-images:
     - [trifork/tilskud-sdm-db:latest](https://hub.docker.com/r/trifork/tilskud-sdm-db)
-    - [kvalitetsit/klausuleret-tilskud-valideringskomponent:0.0.1](https://hub.docker.com/r/kvalitetsit/klausuleret-tilskud-valideringskomponent)
-    - [kvalitetsit/klausuleret-tilskud-valideringskomponent-documentation:0.0.1](https://hub.docker.com/r/kvalitetsit/klausuleret-tilskud-valideringskomponent-documentation)
+    - [kvalitetsit/klausuleret-tilskud-valideringskomponent](https://hub.docker.com/r/kvalitetsit/klausuleret-tilskud-valideringskomponent)
+    - [kvalitetsit/klausuleret-tilskud-valideringskomponent-documentation](https://hub.docker.com/r/kvalitetsit/klausuleret-tilskud-valideringskomponent-documentation)
 
 ---
 ### Trin 2 – Justér nedenstående docker-compose og opsæt miljøvariabler

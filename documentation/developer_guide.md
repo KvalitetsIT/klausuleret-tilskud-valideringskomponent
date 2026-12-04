@@ -57,63 +57,13 @@ Følg nedenstående trin for at starte *Klausuleret Tilskud – Valideringskompo
 
 ---
 
-### Trin 3 – Verificér korrekt respons fra komponenten
+### Trin 3 – Verificér komponenten
 
-Nedenstående anmodning omfatter de forventede oplysninger fra FMK og kan i øvrigt anvendes med henblik på at verificere
-at komponenten returnerer hvad der forventes.
+Tjek komponentens health endpoint på http://localhost:8080/actuator/health
 
-Request:
+Tilgå Swagger UI for komponenten på http://localhost/openapi
 
-```
-curl -X 'POST' \
-  'http://localhost:8080/validation/2025/08/01/validate' \
-  -H 'accept: application/json' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "skipValidations": [
-    10908
-  ],
-  "personIdentifier": "1234567890",
-  "age": 62,
-  "validate": [
-    {
-      "action": "CreateDrugMedication",
-      "elementPath": "CreateDrugMedicationRequest.DrugMedication[2]",
-      "newDrugMedication": {
-        "createdBy": {
-          "identifier": "1234567890",
-          "specialityCodes": ["PSYK"],
-          "organisationSpeciality": "psykiatri"
-        },
-        "reportedBy": {
-          "identifier": "1234567890",
-          "specialityCodes": ["PSYK"],
-          "organisationSpeciality": "psykiatri"
-        },
-        "createdDateTime": "2025-06-13T14:24:03+02:00",
-        "drugIdentifier": "28100902676",
-        "indicationCode": "31"
-      }
-    }
-  ],
-  "existingDrugMedications": [
-    {
-      "drugIdentifier": "28100645874",
-      "atcCode": "J01CE02",
-      "formCode": "TABFILM",
-      "routeOfAdministrationCode": "OK"
-    }
-  ]
-}'
-```
-
-Respons:
-
-```
-{
-  "validationStatus": "validationSuccess"
-}
-```
+Her kan du teste komponentens REST API'er. Både klausul håndtering og validering.
 
 ---
 

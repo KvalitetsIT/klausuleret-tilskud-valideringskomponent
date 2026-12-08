@@ -23,7 +23,7 @@ public record ValidationInput(
         List<Integer> skippedErrorCodes,
         int citizenAge,
         long drugId,
-        String indicationCode,
+        Optional<String> indicationCode,
         Optional<List<ExistingDrugMedication>> existingDrugMedication,
         String elementPath) {
     /**

@@ -124,7 +124,6 @@ components:
         - createdBy
         - createdDateTime
         - drugIdentifier
-        - indicationCode
       properties:
         createdBy:
           description: "Aktør der har oprettet lægemiddelordinationen"

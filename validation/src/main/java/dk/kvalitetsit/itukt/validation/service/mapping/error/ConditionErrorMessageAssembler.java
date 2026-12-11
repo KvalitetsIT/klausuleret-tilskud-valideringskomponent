@@ -5,11 +5,13 @@ import dk.kvalitetsit.itukt.common.model.Operator;
 import dk.kvalitetsit.itukt.common.model.ValidationError;
 import dk.kvalitetsit.itukt.common.service.StamdataCacheService;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
-import static java.lang.String.join;
-
-public class ConditionErrorMessageAssembler implements ErrorMessageAssembler<ValidationError.ConditionError> {
+public class ConditionErrorMessageAssembler implements MergingErrorMessageAssembler<ValidationError.ConditionError> {
+    private static final String OR_SEPARATOR = " eller ";
     private final StamdataCacheService<Indication> indicationCache;
 
     public ConditionErrorMessageAssembler(StamdataCacheService<Indication> indicationCache) {
@@ -18,10 +20,40 @@ public class ConditionErrorMessageAssembler implements ErrorMessageAssembler<Val
 
     @Override
     public String assemble(ValidationError.ConditionError error) {
-        return join(" ",
-                toErrorString(error.field()),
-                toErrorString(error.operator()),
-                mapValue(error.field(), error.value())
+        return assemble(error.field(), error.operator(), mapValue(error.field(), error.value()));
+    }
+
+    @Override
+    public String merge(List<ValidationError.ConditionError> errors) {
+        return errors.stream()
+                .collect(Collectors.groupingBy(ValidationError.ConditionError::field))
+                .entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .map(entry -> merge(entry.getKey(), entry.getValue()))
+                .collect(Collectors.joining(OR_SEPARATOR));
+    }
+
+    private String merge(ValidationError.ConditionError.Field field, List<ValidationError.ConditionError> errors) {
+        return errors.stream()
+                .collect(Collectors.groupingBy(ValidationError.ConditionError::operator))
+                .entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .map(entry -> merge(field, entry.getKey(), entry.getValue()))
+                .collect(Collectors.joining(OR_SEPARATOR));
+    }
+
+    private String merge(ValidationError.ConditionError.Field field, Operator operator, List<ValidationError.ConditionError> errors) {
+        String combinedValues = errors.stream()
+                .map(error -> mapValue(field, error.value()))
+                .collect(Collectors.joining(OR_SEPARATOR));
+        return assemble(field, operator, combinedValues);
+    }
+
+    private String assemble(ValidationError.ConditionError.Field field, Operator operator, String value) {
+        return String.join(" ",
+                toErrorString(field),
+                toErrorString(operator),
+                value
         );
     }
 

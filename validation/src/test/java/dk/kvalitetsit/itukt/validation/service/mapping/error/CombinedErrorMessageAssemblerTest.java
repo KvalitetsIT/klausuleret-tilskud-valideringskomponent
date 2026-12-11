@@ -8,7 +8,10 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
 class CombinedErrorMessageAssemblerTest {
@@ -76,5 +79,46 @@ class CombinedErrorMessageAssemblerTest {
         String errorMessage = combinedErrorMessageAssembler.assemble(orError);
 
         assertEquals(expectedErrorMessage, errorMessage);
+    }
+
+    @Test
+    void merge_WithEmptyList_ThrowsException() {
+        assertThrows(IllegalStateException.class, () -> combinedErrorMessageAssembler.merge(List.of()));
+    }
+
+    @Test
+    void merge_WithAndErrors_ThrowsException() {
+        var conditionError = Mockito.mock(ValidationError.ConditionError.class);
+        var andError = Mockito.mock(ValidationError.AndError.class);
+        assertThrows(IllegalStateException.class, () -> combinedErrorMessageAssembler.merge(List.of(conditionError, conditionError, andError)));
+    }
+
+    @Test
+    void merge_WithOrErrors_ThrowsException() {
+        var conditionError = Mockito.mock(ValidationError.ConditionError.class);
+        var orError = Mockito.mock(ValidationError.OrError.class);
+        assertThrows(IllegalStateException.class, () -> combinedErrorMessageAssembler.merge(List.of(conditionError, conditionError, orError)));
+    }
+
+    @Test
+    void merge_WithExistingDrugMedicationAndConditionErrors_MergesWithCorrespondingAssemblers() {
+        var conditionError1 = Mockito.mock(ValidationError.ConditionError.class);
+        var conditionError2 = Mockito.mock(ValidationError.ConditionError.class);
+        var existingDrugMedicationError1 = Mockito.mock(ValidationError.ExistingDrugMedicationError.class);
+        var existingDrugMedicationError2 = Mockito.mock(ValidationError.ExistingDrugMedicationError.class);
+
+        String expectedConditionMessage = "merged condition errors";
+        String expectedExistingDrugMedicationMessage = "merged existing drug medication errors";
+
+        Mockito.when(conditionAssembler.merge(
+                        Mockito.argThat(errors -> errors.size() == 2 && errors.contains(conditionError1) && errors.contains(conditionError2))))
+                .thenReturn(expectedConditionMessage);
+        Mockito.when(existingDrugMedicationAssembler.merge(
+                Mockito.argThat(errors -> errors.size() == 2 && errors.contains(existingDrugMedicationError1) && errors.contains(existingDrugMedicationError2))))
+                .thenReturn(expectedExistingDrugMedicationMessage);
+
+        String mergedString = combinedErrorMessageAssembler.merge(List.of(conditionError1, existingDrugMedicationError1, conditionError2, existingDrugMedicationError2));
+
+        assertEquals(expectedConditionMessage + " eller " + expectedExistingDrugMedicationMessage, mergedString);
     }
 }

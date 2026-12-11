@@ -22,11 +22,11 @@ public class ErrorMessageAssemblerFactory {
         this.routeCache = routeCache;
     }
 
-    public ErrorMessageAssembler<ValidationError.ConditionError> createConditionAssembler() {
+    public MergingErrorMessageAssembler<ValidationError.ConditionError> createConditionAssembler() {
         return new ConditionErrorMessageAssembler(indicationCache);
     }
 
-    public ErrorMessageAssembler<ValidationError.ExistingDrugMedicationError> createExistingDrugMedicationAssembler() {
+    public MergingErrorMessageAssembler<ValidationError.ExistingDrugMedicationError> createExistingDrugMedicationAssembler() {
         return new ExistingDrugMedicationErrorMessageAssembler(atcCache, formCache, routeCache);
     }
 
@@ -34,7 +34,7 @@ public class ErrorMessageAssemblerFactory {
         return new AndErrorMessageAssembler(combinedAssembler);
     }
 
-    public ErrorMessageAssembler<ValidationError.OrError> createOrAssembler(ErrorMessageAssembler<ValidationError> combinedAssembler) {
+    public ErrorMessageAssembler<ValidationError.OrError> createOrAssembler(MergingErrorMessageAssembler<ValidationError> combinedAssembler) {
         return new OrErrorMessageAssembler(combinedAssembler);
     }
 }

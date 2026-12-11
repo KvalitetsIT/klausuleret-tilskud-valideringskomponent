@@ -9,8 +9,8 @@ public class CombinedErrorMessageAssembler implements ErrorMessageAssembler<Vali
     private final ErrorMessageAssembler<ValidationError.OrError> orAssembler;
 
     public CombinedErrorMessageAssembler(ErrorMessageAssemblerFactory factory) {
-        this.conditionAssembler = factory.createConditionAssembler();
-        this.existingDrugMedicationAssembler = factory.createExistingDrugMedicationAssembler();
+        this.conditionAssembler = factory.getConditionAssembler();
+        this.existingDrugMedicationAssembler = factory.getExistingDrugMedicationAssembler();
         this.andAssembler = factory.createAndAssembler(this);
         this.orAssembler = factory.createOrAssembler(this);
     }

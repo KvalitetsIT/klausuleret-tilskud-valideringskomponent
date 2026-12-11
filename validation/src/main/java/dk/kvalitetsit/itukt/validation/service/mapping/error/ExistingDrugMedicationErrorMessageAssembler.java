@@ -11,7 +11,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class ExistingDrugMedicationErrorMessageAssembler implements MergingErrorMessageAssembler<ValidationError.ExistingDrugMedicationError> {
+public class ExistingDrugMedicationErrorMessageAssembler implements ErrorMessageAssembler<ValidationError.ExistingDrugMedicationError>, ErrorMessageMerger<ValidationError.ExistingDrugMedicationError> {
     private static final String MESSAGE_PREFIX = "tidligere medicinsk behandling med følgende påkrævet: ";
     private static final String OR_SEPARATOR = " eller ";
     private final StamdataCacheService<Medication.ATC> atcCache;

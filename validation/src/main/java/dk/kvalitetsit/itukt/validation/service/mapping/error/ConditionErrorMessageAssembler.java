@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class ConditionErrorMessageAssembler implements MergingErrorMessageAssembler<ValidationError.ConditionError> {
+public class ConditionErrorMessageAssembler implements ErrorMessageAssembler<ValidationError.ConditionError>, ErrorMessageMerger<ValidationError.ConditionError> {
     private static final String OR_SEPARATOR = " eller ";
     private final StamdataCacheService<Indication> indicationCache;
 

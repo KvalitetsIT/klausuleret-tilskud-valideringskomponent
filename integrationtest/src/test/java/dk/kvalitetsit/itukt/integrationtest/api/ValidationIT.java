@@ -225,7 +225,7 @@ public class ValidationIT extends BaseTest {
     }
 
     private static void assertValidationError(ValidationResponse response, String expectedErrorMessage) {
-        String prefixedErrorMessage = "Manglende opfyldelse af tilskudsklausulen for '%s': %s".formatted(DRUG.DrugName(), expectedErrorMessage);
+        String prefixedErrorMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes: %s".formatted(DRUG.DrugName(), expectedErrorMessage);
         var failedResponse = assertInstanceOf(ValidationFailed.class, response);
         assertEquals(1, failedResponse.getValidationErrors().size());
         var validationError = failedResponse.getValidationErrors().getFirst();

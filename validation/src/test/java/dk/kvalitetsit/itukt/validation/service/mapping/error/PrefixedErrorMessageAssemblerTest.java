@@ -27,7 +27,7 @@ class PrefixedErrorMessageAssemblerTest {
 
         String prefixedErrorMessage = prefixedErrorMessageAssembler.assemble(error);
 
-        String expectedMessage = "Manglende opfyldelse af tilskudsklausulen for '%s': %s".formatted(error.drugName(), errorMessage);
+        String expectedMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes: %s".formatted(error.drugName(), errorMessage);
         assertEquals(expectedMessage, prefixedErrorMessage);
     }
 }

@@ -30,7 +30,7 @@ class ConditionErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("alder skal være '0'", errorString);
+        assertEquals("alder påkrævet: '0'", errorString);
     }
 
     @Test
@@ -78,7 +78,7 @@ class ConditionErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("indikation skal være '%s'".formatted(indication.text()), errorString);
+        assertEquals("indikation påkrævet: '%s'".formatted(indication.text()), errorString);
     }
 
     @Test

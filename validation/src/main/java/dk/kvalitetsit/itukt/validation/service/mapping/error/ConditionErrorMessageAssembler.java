@@ -27,7 +27,7 @@ public class ConditionErrorMessageAssembler implements ErrorMessageAssembler<Val
 
     private String toErrorString(Operator operator) {
         return switch (operator) {
-            case EQUAL -> "skal være";
+            case EQUAL -> "påkrævet:";
             case GREATER_THAN_OR_EQUAL_TO -> "skal være større end eller lig";
             case LESS_THAN_OR_EQUAL_TO -> "skal være mindre end eller lig";
             case GREATER_THAN -> "skal være større end";

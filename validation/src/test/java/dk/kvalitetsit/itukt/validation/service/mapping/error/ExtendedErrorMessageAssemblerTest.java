@@ -12,22 +12,22 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
-class PrefixedErrorMessageAssemblerTest {
+class ExtendedErrorMessageAssemblerTest {
     @Mock
     private ErrorMessageAssembler<ValidationError> errorMessageAssembler;
 
     @InjectMocks
-    private PrefixedErrorMessageAssembler prefixedErrorMessageAssembler;
+    private ExtendedErrorMessageAssembler extendedErrorMessageAssembler;
 
     @Test
-    void assemble_ReturnsPrefixedErrorMessage() {
+    void assemble_ReturnsExtendedErrorMessage() {
         var error = new PrescriptionValidationError("drug name", Mockito.mock(ValidationError.ConditionError.class));
         String errorMessage = "error message";
         Mockito.when(errorMessageAssembler.assemble(error.content())).thenReturn(errorMessage);
 
-        String prefixedErrorMessage = prefixedErrorMessageAssembler.assemble(error);
+        String extendedErrorMessage = extendedErrorMessageAssembler.assemble(error);
 
         String expectedMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s".formatted(error.drugName(), errorMessage);
-        assertEquals(expectedMessage, prefixedErrorMessage);
+        assertEquals(expectedMessage, extendedErrorMessage);
     }
 }

@@ -225,13 +225,13 @@ public class ValidationIT extends BaseTest {
     }
 
     private static void assertValidationError(ValidationResponse response, String expectedErrorMessage) {
-        String prefixedErrorMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s".formatted(DRUG.DrugName(), expectedErrorMessage);
+        String extendedErrorMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s".formatted(DRUG.DrugName(), expectedErrorMessage);
         var failedResponse = assertInstanceOf(ValidationFailed.class, response);
         assertEquals(1, failedResponse.getValidationErrors().size());
         var validationError = failedResponse.getValidationErrors().getFirst();
         ValidationError expectedValidationError = new ValidationError()
                 .elementPath(ELEMENT_PATH)
-                .message(prefixedErrorMessage)
+                .message(extendedErrorMessage)
                 .code(10800)
                 .clause(new Clause()
                         .code(CLAUSE_NAME)

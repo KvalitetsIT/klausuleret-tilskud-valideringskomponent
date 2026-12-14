@@ -3,11 +3,11 @@ package dk.kvalitetsit.itukt.validation.service.mapping.error;
 import dk.kvalitetsit.itukt.common.model.PrescriptionValidationError;
 import dk.kvalitetsit.itukt.common.model.ValidationError;
 
-public class PrefixedErrorMessageAssembler implements ErrorMessageAssembler<PrescriptionValidationError> {
+public class ExtendedErrorMessageAssembler implements ErrorMessageAssembler<PrescriptionValidationError> {
     private static final String PREFIX = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. ";
     private final ErrorMessageAssembler<ValidationError> errorMessageAssembler;
 
-    public PrefixedErrorMessageAssembler(ErrorMessageAssembler<ValidationError> errorMessageAssembler) {
+    public ExtendedErrorMessageAssembler(ErrorMessageAssembler<ValidationError> errorMessageAssembler) {
         this.errorMessageAssembler = errorMessageAssembler;
     }
 

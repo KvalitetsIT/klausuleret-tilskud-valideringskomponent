@@ -168,7 +168,7 @@ public class ValidationIT extends BaseTest {
         var request = createValidationRequest(age, VALID_INDICATION, List.of(), VALID_DOCTOR_SPECIALITY, VALID_DEPARTMENT_SOR);
         var response = validationApi.validation20250801ValidatePost(request);
         assertValidationError(response,
-                "Alder skal være større end '50' eller tidligere medicinsk behandling med følgende påkrævet: ATC = '%s' (%s), Formkode = '%s' (%s), Administrationsvej = '%s' (%s)"
+                "Alder skal være større end '50' eller tidligere medicinsk behandling med følgende påkrævet: ATC = '%s' (%s), Form = '%s' (%s), Administrationsvej = '%s' (%s)"
                         .formatted(VALID_ATC.text(), VALID_ATC.code(), VALID_FORM.text(), VALID_FORM.code(), VALID_ROUTE.text(), VALID_ROUTE.code()));
     }
 
@@ -177,7 +177,7 @@ public class ValidationIT extends BaseTest {
         var request = createValidationRequest(VALID_AGE, INVALID_INDICATION, List.of(), VALID_DOCTOR_SPECIALITY, VALID_DEPARTMENT_SOR);
         var response = validationApi.validation20250801ValidatePost(request);
         assertValidationError(response,
-                "Indikation påkrævet: '%s' eller tidligere medicinsk behandling med følgende påkrævet: ATC = '%s' (%s), Formkode = '%s' (%s), Administrationsvej = '%s' (%s)"
+                "Indikation påkrævet: '%s' eller tidligere medicinsk behandling med følgende påkrævet: ATC = '%s' (%s), Form = '%s' (%s), Administrationsvej = '%s' (%s)"
                         .formatted(VALID_INDICATION.text(), VALID_ATC.text(), VALID_ATC.code(), VALID_FORM.text(), VALID_FORM.code(), VALID_ROUTE.text(), VALID_ROUTE.code()));
     }
 

@@ -46,7 +46,7 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'mapped atc' (atc), Formkode = 'mapped form' (form), Administrationsvej = 'mapped route' (adm)", errorString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'mapped atc' (atc), Form = 'mapped form' (form), Administrationsvej = 'mapped route' (adm)", errorString);
     }
 
     @Test
@@ -57,7 +57,7 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Formkode = 'form'", errorString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Form = 'form'", errorString);
     }
 
     @Test

@@ -1,5 +1,6 @@
 package dk.kvalitetsit.itukt.validation.service.mapping.error;
 
+import dk.kvalitetsit.itukt.common.model.Clause;
 import dk.kvalitetsit.itukt.common.model.PrescriptionValidationError;
 import dk.kvalitetsit.itukt.common.model.ValidationError;
 import org.junit.jupiter.api.Test;
@@ -21,13 +22,19 @@ class ExtendedErrorMessageAssemblerTest {
 
     @Test
     void assemble_ReturnsExtendedErrorMessage() {
-        var error = new PrescriptionValidationError("drug name", Mockito.mock(ValidationError.ConditionError.class));
         String errorMessage = "error message";
+        var error = new PrescriptionValidationError(
+                "drug name",
+                new Clause.Name("clause name"),
+                new Clause.Error("test", 5),
+                Mockito.mock(ValidationError.ConditionError.class)
+        );
         Mockito.when(errorMessageAssembler.assemble(error.content())).thenReturn(errorMessage);
 
         String extendedErrorMessage = extendedErrorMessageAssembler.assemble(error);
 
-        String expectedMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s".formatted(error.drugName(), errorMessage);
+        String expectedMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s. Fejlkode: %d. Klausulkode: %s"
+                .formatted(error.drugName(), errorMessage, error.clauseError().code(), error.clauseName().value());
         assertEquals(expectedMessage, extendedErrorMessage);
     }
 }

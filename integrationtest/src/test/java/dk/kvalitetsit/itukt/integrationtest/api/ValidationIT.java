@@ -37,6 +37,7 @@ public class ValidationIT extends BaseTest {
     private static final String CLAUSE_TEXT = "Test clause";
     private static final String CLAUSE_ERROR_MESSAGE = "message";
     private static final String ELEMENT_PATH = "path";
+    private static int CLAUSE_ERROR_CODE;
 
     private static final int VALID_AGE = 51;
     private static final Indication VALID_INDICATION = new Indication(313, "Valid indication");
@@ -73,7 +74,8 @@ public class ValidationIT extends BaseTest {
         var expression = new ExpressionEntity.BinaryExpressionEntity(orExpression, AND, specialityConditions);
         var clauseInput = new ClauseEntityInput(CLAUSE_NAME, expression, CLAUSE_ERROR_MESSAGE, dk.kvalitetsit.itukt.common.model.Clause.Status.ACTIVE, "tester", null, null);
 
-        clauseRepository.create(clauseInput);
+        var clause = clauseRepository.create(clauseInput);
+        CLAUSE_ERROR_CODE = clause.errorCode();
     }
 
     private static void setupStamdata() {
@@ -225,7 +227,8 @@ public class ValidationIT extends BaseTest {
     }
 
     private static void assertValidationError(ValidationResponse response, String expectedErrorMessage) {
-        String extendedErrorMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s".formatted(DRUG.DrugName(), expectedErrorMessage);
+        String extendedErrorMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s. Fejlkode: %d. Klausulkode: %s"
+                .formatted(DRUG.DrugName(), expectedErrorMessage, CLAUSE_ERROR_CODE, CLAUSE_NAME);
         var failedResponse = assertInstanceOf(ValidationFailed.class, response);
         assertEquals(1, failedResponse.getValidationErrors().size());
         var validationError = failedResponse.getValidationErrors().getFirst();

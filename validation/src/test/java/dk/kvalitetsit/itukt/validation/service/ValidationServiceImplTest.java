@@ -89,7 +89,7 @@ class ValidationServiceImplTest {
         Mockito.when(clauseService.get(clause.name())).thenReturn(Optional.of(clause));
         Mockito.when(expression.validates(validationInput)).thenReturn(Optional.of(someError));
         String mappedError = "mapped error";
-        var prescriptionValidationError = new PrescriptionValidationError(drugClause.drug().name(), someError);
+        var prescriptionValidationError = new PrescriptionValidationError(drugClause.drug().name(), name, clause.error(), someError);
         Mockito.when(errorMessageAssembler.assemble(prescriptionValidationError)).thenReturn(mappedError);
 
         var result = service.validate(validationInput);

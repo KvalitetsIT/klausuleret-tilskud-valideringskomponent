@@ -4,7 +4,7 @@ import dk.kvalitetsit.itukt.common.model.PrescriptionValidationError;
 import dk.kvalitetsit.itukt.common.model.ValidationError;
 
 public class ExtendedErrorMessageAssembler implements ErrorMessageAssembler<PrescriptionValidationError> {
-    private static final String PREFIX = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. ";
+    private static final String MESSAGE = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s. Fejlkode: %d. Klausulkode: %s";
     private final ErrorMessageAssembler<ValidationError> errorMessageAssembler;
 
     public ExtendedErrorMessageAssembler(ErrorMessageAssembler<ValidationError> errorMessageAssembler) {
@@ -13,6 +13,11 @@ public class ExtendedErrorMessageAssembler implements ErrorMessageAssembler<Pres
 
     @Override
     public String assemble(PrescriptionValidationError error) {
-        return PREFIX.formatted(error.drugName()) + errorMessageAssembler.assemble(error.content());
+        return MESSAGE.formatted(
+                error.drugName(),
+                errorMessageAssembler.assemble(error.content()),
+                error.clauseError().code(),
+                error.clauseName().value()
+        );
     }
 }

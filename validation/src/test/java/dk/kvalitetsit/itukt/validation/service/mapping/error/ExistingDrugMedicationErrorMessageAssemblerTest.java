@@ -82,7 +82,7 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc1', Formkode = 'form1', Administrationsvejkode = 'adm1' eller ATC = 'atc2', Formkode = 'form2', Administrationsvejkode = 'adm2'", mergedString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc1', Form = 'form1', Administrationsvej = 'adm1' eller ATC = 'atc2', Form = 'form2', Administrationsvej = 'adm2'", mergedString);
     }
 
     @Test
@@ -95,6 +95,6 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Formkode = 'form1' eller ATC = 'atc2'", mergedString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Form = 'form1' eller ATC = 'atc2'", mergedString);
     }
 }

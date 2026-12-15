@@ -27,8 +27,8 @@ class CombinedErrorMessageAssemblerTest {
 
     @BeforeEach
     void setUp() {
-        Mockito.when(factory.createConditionAssembler()).thenReturn(conditionAssembler);
-        Mockito.when(factory.createExistingDrugMedicationAssembler()).thenReturn(existingDrugMedicationAssembler);
+        Mockito.when(factory.getConditionAssembler()).thenReturn(conditionAssembler);
+        Mockito.when(factory.getExistingDrugMedicationAssembler()).thenReturn(existingDrugMedicationAssembler);
         Mockito.when(factory.createAndAssembler(Mockito.any())).thenReturn(andAssembler);
         Mockito.when(factory.createOrAssembler(Mockito.any())).thenReturn(orAssembler);
         combinedErrorMessageAssembler = new CombinedErrorMessageAssembler(factory);

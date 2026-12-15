@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -69,5 +70,31 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
         String errorString = assembler.assemble(conditionError);
 
         assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc', Administrationsvejkode = 'adm'", errorString);
+    }
+
+    @Test
+    void merge_TwoErrors_ReturnsMergedString() {
+        var existingDrugMedication1 = new ExistingDrugMedication("atc1", "form1", "adm1");
+        var conditionError1 = new ValidationError.ExistingDrugMedicationError(existingDrugMedication1);
+
+        var existingDrugMedication2 = new ExistingDrugMedication("atc2", "form2", "adm2");
+        var conditionError2 = new ValidationError.ExistingDrugMedicationError(existingDrugMedication2);
+
+        String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
+
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc1', Formkode = 'form1', Administrationsvejkode = 'adm1' eller ATC = 'atc2', Formkode = 'form2', Administrationsvejkode = 'adm2'", mergedString);
+    }
+
+    @Test
+    void merge_TwoErrorsWithWildcards_ReturnsMergedString() {
+        var existingDrugMedication1 = new ExistingDrugMedication(ExistingDrugMedicationConditionExpression.WILDCARD, "form1", ExistingDrugMedicationConditionExpression.WILDCARD);
+        var conditionError1 = new ValidationError.ExistingDrugMedicationError(existingDrugMedication1);
+
+        var existingDrugMedication2 = new ExistingDrugMedication("atc2", ExistingDrugMedicationConditionExpression.WILDCARD, ExistingDrugMedicationConditionExpression.WILDCARD);
+        var conditionError2 = new ValidationError.ExistingDrugMedicationError(existingDrugMedication2);
+
+        String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
+
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Formkode = 'form1' eller ATC = 'atc2'", mergedString);
     }
 }

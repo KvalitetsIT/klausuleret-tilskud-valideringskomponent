@@ -30,7 +30,7 @@ class ConditionErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("alder skal være '0'", errorString);
+        assertEquals("alder påkrævet: '0'", errorString);
     }
 
     @Test
@@ -78,7 +78,7 @@ class ConditionErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("indikation skal være '%s'".formatted(indication.text()), errorString);
+        assertEquals("indikation påkrævet: '%s'".formatted(indication.text()), errorString);
     }
 
     @Test
@@ -88,7 +88,7 @@ class ConditionErrorMessageAssemblerTest {
 
         String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
 
-        assertEquals("alder skal være '0' eller indikation skal være '1234'", mergedString);
+        assertEquals("alder påkrævet: '0' eller indikation påkrævet: '1234'", mergedString);
     }
 
     @Test
@@ -98,7 +98,7 @@ class ConditionErrorMessageAssemblerTest {
 
         String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
 
-        assertEquals("alder skal være '0' eller alder skal være større end '0'", mergedString);
+        assertEquals("alder påkrævet: '0' eller alder skal være større end '0'", mergedString);
     }
 
     @Test
@@ -118,11 +118,11 @@ class ConditionErrorMessageAssemblerTest {
         String mergedString = assembler.merge(List.of(conditionError1, conditionError2, conditionError3, conditionError4, conditionError5, conditionError6, conditionError7, conditionError8, conditionError9, conditionError10));
 
         String expected = """
-                alder skal være '1' eller '2' eller
+                alder påkrævet: '1' eller '2' eller
                 alder skal være større end '3' eller '4' eller
-                indikation skal være '5' eller '6' eller
-                lægespeciale skal være '7' eller '8' eller
-                afdelingens speciale skal være '9' eller '10'""";
+                indikation påkrævet: '5' eller '6' eller
+                lægespeciale påkrævet: '7' eller '8' eller
+                afdelingens speciale påkrævet: '9' eller '10'""";
         assertEquals(expected.replace("\n", " "), mergedString);
     }
 }

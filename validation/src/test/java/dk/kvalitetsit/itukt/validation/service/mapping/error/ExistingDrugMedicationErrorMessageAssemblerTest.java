@@ -46,7 +46,7 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'mapped atc' (atc), Formkode = 'mapped form' (form), Administrationsvejkode = 'mapped route' (adm)", errorString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'mapped atc' (atc), Form = 'mapped form' (form), Administrationsvej = 'mapped route' (adm)", errorString);
     }
 
     @Test
@@ -57,7 +57,7 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Formkode = 'form'", errorString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Form = 'form'", errorString);
     }
 
     @Test
@@ -69,7 +69,7 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String errorString = assembler.assemble(conditionError);
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc', Administrationsvejkode = 'adm'", errorString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc', Administrationsvej = 'adm'", errorString);
     }
 
     @Test
@@ -82,7 +82,7 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc1', Formkode = 'form1', Administrationsvejkode = 'adm1' eller ATC = 'atc2', Formkode = 'form2', Administrationsvejkode = 'adm2'", mergedString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: ATC = 'atc1', Form = 'form1', Administrationsvej = 'adm1' eller ATC = 'atc2', Form = 'form2', Administrationsvej = 'adm2'", mergedString);
     }
 
     @Test
@@ -95,6 +95,6 @@ class ExistingDrugMedicationErrorMessageAssemblerTest {
 
         String mergedString = assembler.merge(List.of(conditionError1, conditionError2));
 
-        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Formkode = 'form1' eller ATC = 'atc2'", mergedString);
+        assertEquals("tidligere medicinsk behandling med følgende påkrævet: Form = 'form1' eller ATC = 'atc2'", mergedString);
     }
 }

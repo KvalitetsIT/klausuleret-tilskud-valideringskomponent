@@ -43,9 +43,9 @@ public class ExistingDrugMedicationErrorMessageAssembler implements ErrorMessage
         return Stream.of(
                         toErrorString("ATC", error.existingDrugMedication().atcCode(),
                                 code -> atcCache.get(code).map(Medication.ATC::text)),
-                        toErrorString("Formkode", error.existingDrugMedication().formCode(),
+                        toErrorString("Form", error.existingDrugMedication().formCode(),
                                 code -> formCache.get(code).map(Medication.Form::text)),
-                        toErrorString("Administrationsvejkode", error.existingDrugMedication().routeOfAdministrationCode(),
+                        toErrorString("Administrationsvej", error.existingDrugMedication().routeOfAdministrationCode(),
                                 code -> routeCache.get(code).map(Medication.Route::text))
                 )
                 .flatMap(Optional::stream)

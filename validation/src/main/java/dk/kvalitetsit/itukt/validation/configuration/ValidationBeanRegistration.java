@@ -16,7 +16,7 @@ import dk.kvalitetsit.itukt.validation.service.*;
 import dk.kvalitetsit.itukt.validation.service.mapping.error.CapitalizedErrorMessageAssembler;
 import dk.kvalitetsit.itukt.validation.service.mapping.error.CombinedErrorMessageAssembler;
 import dk.kvalitetsit.itukt.validation.service.mapping.error.ErrorMessageAssemblerFactory;
-import dk.kvalitetsit.itukt.validation.service.mapping.error.PrefixedErrorMessageAssembler;
+import dk.kvalitetsit.itukt.validation.service.mapping.error.ExtendedErrorMessageAssembler;
 import dk.kvalitetsit.itukt.validation.stamdata.repository.*;
 import dk.kvalitetsit.itukt.validation.stamdata.repository.cache.*;
 import dk.kvalitetsit.itukt.validation.stamdata.repository.entity.DepartmentEntity;
@@ -129,7 +129,7 @@ public class ValidationBeanRegistration {
             @Autowired Cache<Long, DrugClause> drugClauseCache,
             @Autowired SkippedValidationService skippedValidationService,
             @Autowired Cache<Department.Identifier, Department> departmentCache,
-            @Autowired PrefixedErrorMessageAssembler errorMessageAssembler
+            @Autowired ExtendedErrorMessageAssembler errorMessageAssembler
     ) {
         var validationService = new ValidationServiceImpl(
                 clauseService,
@@ -152,7 +152,7 @@ public class ValidationBeanRegistration {
     }
 
     @Bean
-    public PrefixedErrorMessageAssembler validationErrorAssembler(
+    public ExtendedErrorMessageAssembler validationErrorAssembler(
             @Autowired StamdataCacheService<Indication> indicationCache,
             @Autowired StamdataCacheService<Medication.ATC> atcCache,
             @Autowired StamdataCacheService<Medication.Form> formCache,
@@ -160,6 +160,6 @@ public class ValidationBeanRegistration {
         var assemblerFactory = new ErrorMessageAssemblerFactory(indicationCache, atcCache, formCache, routeCache);
         var assembler = new CombinedErrorMessageAssembler(assemblerFactory);
         var capitalizedAssembler = new CapitalizedErrorMessageAssembler(assembler);
-        return new PrefixedErrorMessageAssembler(capitalizedAssembler);
+        return new ExtendedErrorMessageAssembler(capitalizedAssembler);
     }
 }

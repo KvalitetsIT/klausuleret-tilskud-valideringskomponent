@@ -10,7 +10,7 @@ public class ClauseDslToCsvMapper {
             .column("name", DslOutput::getName)
             .column("status", c -> c.getStatus().toString())
             .column("dsl", DslOutput::getDsl)
-            .column("error", c -> c.getError().getMessage())
+            .column("error", DslOutput::getErrorMessage)
             .column("createdBy", DslOutput::getCreatedBy)
             .column("createdTime", c ->
                     c.getCreatedTime().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));

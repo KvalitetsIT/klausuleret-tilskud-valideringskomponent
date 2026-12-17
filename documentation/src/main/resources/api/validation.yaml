@@ -234,7 +234,7 @@ components:
     validationError:
       description: "Detaljer om valideringsfejl"
       allOf:
-        - $ref: "./common.yaml#/components/schemas/Error"
+        - $ref: "#/components/schemas/Error"
         - type: object
           required:
             - elementPath
@@ -262,6 +262,17 @@ components:
         message:
           description: "Beskeden som er indtastet under oprettelses af en klausul"
           type: string
+
+    Error:
+      type: object
+      required:
+        - message
+        - code
+      properties:
+        message:
+          $ref: "./common.yaml#/components/schemas/ErrorMessage"
+        code:
+          $ref: "./common.yaml#/components/schemas/ErrorCode"
 
     departmentIdentifier:
       description: "Afdelingens SOR eller SHAK kode"

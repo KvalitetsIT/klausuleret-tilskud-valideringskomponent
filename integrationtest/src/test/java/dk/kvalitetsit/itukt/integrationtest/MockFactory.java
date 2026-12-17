@@ -8,7 +8,6 @@ import dk.kvalitetsit.itukt.management.repository.entity.ExpressionEntity.Binary
 import dk.kvalitetsit.itukt.management.repository.entity.ExpressionEntity.NumberConditionEntity;
 import dk.kvalitetsit.itukt.management.repository.entity.ExpressionEntity.StringConditionEntity;
 import org.openapitools.client.model.*;
-import org.openapitools.client.model.Error;
 
 import java.util.UUID;
 
@@ -29,7 +28,7 @@ public class MockFactory {
                         LÆGESPECIALE = "tandlæge"
                     )
                     """)
-            .error("message");
+            .errorMessage("message");
     private static final StringConditionEntity EXPRESSION_2_ENTITY = new StringConditionEntity(2L, Field.INDICATION, "C10BA03");
     private static final StringConditionEntity EXPRESSION_3_ENTITY = new StringConditionEntity(3L, Field.INDICATION, "C10BA02");
     private static final StringConditionEntity EXPRESSION_4_ENTITY = new StringConditionEntity(4L, Field.INDICATION, "C10BA05");
@@ -85,14 +84,14 @@ public class MockFactory {
     public static final ClauseOutput CLAUSE_1_OUTPUT = new ClauseOutput()
             .name("CHOL")
             .expression(EXPRESSION_1_DTO)
-            .uuid(UUID.randomUUID()).error(new Error().message("message").code(0))
+            .uuid(UUID.randomUUID()).errorMessage("message").errorCode(0)
             .status(ClauseStatus.DRAFT)
             .createdBy(USER_ID);
 
     public static final ClauseInput CLAUSE_1_INPUT = new ClauseInput()
             .name("CHOL")
             .expression(EXPRESSION_1_DTO)
-            .error("message");
+            .errorMessage("message");
 
     public static org.openapitools.client.model.ExistingDrugMedicationCondition createExistingDrugMedicationCondition(
             String atcCode,

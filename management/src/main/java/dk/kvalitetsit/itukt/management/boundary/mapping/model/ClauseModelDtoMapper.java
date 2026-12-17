@@ -4,7 +4,6 @@ import dk.kvalitetsit.itukt.common.Mapper;
 import dk.kvalitetsit.itukt.common.model.Clause;
 import dk.kvalitetsit.itukt.common.model.Expression;
 import org.openapitools.model.ClauseStatus;
-import org.openapitools.model.Error;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -23,8 +22,9 @@ public class ClauseModelDtoMapper implements Mapper<Clause, org.openapitools.mod
         return new org.openapitools.model.ClauseOutput(
                 entry.name().value(),
                 this.expressionModelMapper.map(entry.expression()),
-                new Error(entry.error().message(), entry.error().code()),
+                entry.error().message(),
                 entry.uuid(),
+                entry.error().code(),
                 ClauseStatus.fromValue(entry.status().name()),
                 entry.createdBy(),
                 dateToOffsetDateTime(entry.createdTime())

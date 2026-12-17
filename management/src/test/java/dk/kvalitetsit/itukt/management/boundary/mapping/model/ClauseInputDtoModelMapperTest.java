@@ -36,6 +36,6 @@ class ClauseInputDtoModelMapperTest {
 
         assertEquals(new Clause.Name(clauseInput.getName()), mappedClause.name(), "Clause name should be mapped directly");
         assertEquals(expression, mappedClause.expression(), "Mapped expression should be returned from expression mapper");
-        assertEquals(clauseInput.getError(), mappedClause.errorMessage(), "Mapped error message should be mapped directly");
+        assertEquals(clauseInput.getErrorMessage(), mappedClause.errorMessage(), "Mapped error message should be mapped directly");
     }
 }

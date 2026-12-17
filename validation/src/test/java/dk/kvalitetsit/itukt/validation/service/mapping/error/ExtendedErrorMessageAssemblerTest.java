@@ -26,15 +26,14 @@ class ExtendedErrorMessageAssemblerTest {
         var error = new PrescriptionValidationError(
                 "drug name",
                 new Clause.Name("clause name"),
-                new Clause.Error("test", 5),
                 Mockito.mock(ValidationError.ConditionError.class)
         );
         Mockito.when(errorMessageAssembler.assemble(error.content())).thenReturn(errorMessage);
 
         String extendedErrorMessage = extendedErrorMessageAssembler.assemble(error);
 
-        String expectedMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s. Fejlkode: %d. Klausulkode: %s"
-                .formatted(error.drugName(), errorMessage, error.clauseError().code(), error.clauseName().value());
+        String expectedMessage = "Opfyldelse af tilskudsklausulen for '%s' kan ikke bekræftes. %s. Klausulkode: %s"
+                .formatted(error.drugName(), errorMessage, error.clauseName().value());
         assertEquals(expectedMessage, extendedErrorMessage);
     }
 }

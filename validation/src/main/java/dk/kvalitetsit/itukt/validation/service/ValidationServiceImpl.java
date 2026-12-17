@@ -52,7 +52,7 @@ public class ValidationServiceImpl implements ValidationService<ValidationInput,
                         throw new ExistingDrugMedicationRequiredException();
                 case dk.kvalitetsit.itukt.common.model.ValidationError error -> new ValidationError(
                         new ValidationError.Clause(clause.name().value(), clauseText, clause.error().message()),
-                        errorMessageAssembler.assemble(new PrescriptionValidationError(drugName, clause.name(), clause.error(), error)),
+                        errorMessageAssembler.assemble(new PrescriptionValidationError(drugName, clause.name(), error)),
                         clause.error().code(),
                         validationInput.elementPath()
                 );

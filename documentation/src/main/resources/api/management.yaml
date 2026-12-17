@@ -512,7 +512,7 @@ components:
               description: an unique id which addresses the single clause
               example: 3d1006d3-3d2a-4361-b9b2-8f255d2aeaae
             error:
-              $ref: './common.yaml#/components/schemas/ErrorMessage'
+              $ref: './common.yaml#/components/schemas/Error'
             status:
               $ref: '#/components/schemas/ClauseStatus'
             createdBy:
@@ -727,7 +727,7 @@ components:
               format: uuid
               example: 3d1006d3-3d2a-4361-b9b2-8f255d2aeaae
             error:
-              $ref: './common.yaml#/components/schemas/ErrorMessage'
+              $ref: './common.yaml#/components/schemas/Error'
             status:
               $ref: '#/components/schemas/ClauseStatus'
             createdBy:

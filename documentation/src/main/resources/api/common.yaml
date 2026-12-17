@@ -20,6 +20,21 @@ components:
           type: string
           example: "OK"
 
+    Error:
+      type: object
+      required:
+        - message
+        - code
+      properties:
+        message:
+          $ref: "#/components/schemas/ErrorMessage"
+        code:
+          $ref: "#/components/schemas/ErrorCode"
+
+    ErrorCode:
+      description: "Fejlkode for fejlet validering"
+      type: integer
+      example: 10908
 
     ErrorMessage:
       type: string

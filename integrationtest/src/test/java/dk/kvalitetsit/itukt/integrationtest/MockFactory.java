@@ -8,6 +8,7 @@ import dk.kvalitetsit.itukt.management.repository.entity.ExpressionEntity.Binary
 import dk.kvalitetsit.itukt.management.repository.entity.ExpressionEntity.NumberConditionEntity;
 import dk.kvalitetsit.itukt.management.repository.entity.ExpressionEntity.StringConditionEntity;
 import org.openapitools.client.model.*;
+import org.openapitools.client.model.Error;
 
 import java.util.UUID;
 
@@ -84,7 +85,7 @@ public class MockFactory {
     public static final ClauseOutput CLAUSE_1_OUTPUT = new ClauseOutput()
             .name("CHOL")
             .expression(EXPRESSION_1_DTO)
-            .uuid(UUID.randomUUID()).error("message")
+            .uuid(UUID.randomUUID()).error(new Error().message("message").code(0))
             .status(ClauseStatus.DRAFT)
             .createdBy(USER_ID);
 

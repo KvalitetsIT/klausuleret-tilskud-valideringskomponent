@@ -4,6 +4,7 @@ import dk.kvalitetsit.itukt.management.boundary.mapping.csv.ClauseDslToCsvMapper
 import org.junit.jupiter.api.Test;
 import org.openapitools.model.ClauseStatus;
 import org.openapitools.model.DslOutput;
+import org.openapitools.model.Error;
 
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
@@ -24,8 +25,8 @@ class ClauseDslToCsvMapperFeatureTest {
 
     @Test
     void map_WithClauseEntries_ReturnsClausesAsCsv() {
-        var clause1 = new DslOutput("Clause1", "Error1", "DSL1", UUID.randomUUID(), ClauseStatus.ACTIVE, "User1", OffsetDateTime.now());
-        var clause2 = new DslOutput("Clause2", "Error2", "DSL2", UUID.randomUUID(), ClauseStatus.INACTIVE, "User2", OffsetDateTime.now());
+        var clause1 = new DslOutput("Clause1", new Error("Error1", 0), "DSL1", UUID.randomUUID(), ClauseStatus.ACTIVE, "User1", OffsetDateTime.now());
+        var clause2 = new DslOutput("Clause2", new Error("Error2", 0), "DSL2", UUID.randomUUID(), ClauseStatus.INACTIVE, "User2", OffsetDateTime.now());
 
         String csv = mapper.map(List.of(clause1, clause2));
 

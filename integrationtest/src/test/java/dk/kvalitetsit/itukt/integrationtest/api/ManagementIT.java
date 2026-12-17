@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openapitools.client.api.ManagementApi;
 import org.openapitools.client.model.*;
+import org.openapitools.client.model.Error;
 import org.springframework.core.io.Resource;
 import org.springframework.web.client.HttpClientErrorException;
 
@@ -104,7 +105,7 @@ class ManagementIT extends BaseTest {
         assertNotNull(clauses.getFirst().getCreatedTime());
         assertThat(clauses.getFirst())
                 .usingRecursiveComparison()
-                .ignoringFields("uuid", "createdTime")
+                .ignoringFields("uuid", "createdTime", "error.code")
                 .isEqualTo(CLAUSE_1_OUTPUT);
     }
 
@@ -180,7 +181,7 @@ class ManagementIT extends BaseTest {
         assertNotNull(clause.getCreatedTime());
         assertThat(clause)
                 .usingRecursiveComparison()
-                .ignoringFields("uuid", "createdTime")
+                .ignoringFields("uuid", "createdTime", "error.code")
                 .isEqualTo(CLAUSE_1_OUTPUT);
     }
 
@@ -211,12 +212,12 @@ class ManagementIT extends BaseTest {
         var expected = new DslOutput()
                 .name(input.getName())
                 .dsl(updateInput.getDsl())
-                .error(updateInput.getError())
+                .error(new Error().message(updateInput.getError()))
                 .status(ClauseStatus.DRAFT)
                 .createdBy(USER_ID);
         assertThat(updateOutput)
                 .usingRecursiveComparison()
-                .ignoringFields("uuid", "createdTime")
+                .ignoringFields("uuid", "createdTime", "error.code")
                 .isEqualTo(expected);
         assertEquals(1, drafts.size());
         assertEquals(updateOutput, drafts.getFirst());
@@ -285,9 +286,10 @@ class ManagementIT extends BaseTest {
         var clause = clauses.getFirst();
         assertThat(clause)
                 .usingRecursiveComparison()
-                .ignoringFields("uuid", "status", "createdBy", "createdTime")
+                .ignoringFields("uuid", "status", "createdBy", "createdTime", "error")
                 .withFailMessage("The clauses read is expected to match the clauses created")
                 .isEqualTo(clauseInput);
+        assertEquals(clauseInput.getError(), clause.getError().getMessage());
     }
 
     @Test
@@ -367,10 +369,13 @@ class ManagementIT extends BaseTest {
 
         ClauseOutput createClauseResponse = api.management20250801ClausesPost(clauseInput, true);
 
+        Error expectedError = new Error()
+                .message(error)
+                .code(createClauseResponse.getError().getCode());
         DslOutput dslOutput = new DslOutput()
                 .name("CLAUSE")
                 .dsl(dsl)
-                .error(error)
+                .error(expectedError)
                 .uuid(createClauseResponse.getUuid())
                 .status(ClauseStatus.DRAFT)
                 .createdBy(USER_ID)
@@ -392,7 +397,10 @@ class ManagementIT extends BaseTest {
 
         var createDslResponse = api.management20250801ClausesDslPost(dslInput, true);
 
-        DslOutput dslOutput = new DslOutput().dsl(dsl).error(error).uuid(createDslResponse.getUuid());
+        Error expectedError = new Error()
+                .message(error)
+                .code(createDslResponse.getError().getCode());
+        DslOutput dslOutput = new DslOutput().dsl(dsl).error(expectedError).uuid(createDslResponse.getUuid());
         assertEquals(dslOutput.getDsl(), createDslResponse.getDsl(), "Expected the input dsl to match the dsl in the response");
 
         var getClauseResponse = api.management20250801ClausesIdGet(dslOutput.getUuid());
@@ -458,7 +466,7 @@ class ManagementIT extends BaseTest {
                                                                         .operator(Operator.GREATER_THAN_OR_EQUAL_TO)
                                                                         .value(18))
                                                         ))))))
-                .error(error)
+                .error(expectedError)
                 .uuid(dslOutput.getUuid())
                 .status(ClauseStatus.DRAFT)
                 .createdBy(USER_ID)

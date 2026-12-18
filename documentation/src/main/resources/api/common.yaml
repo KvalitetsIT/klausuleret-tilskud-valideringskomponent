@@ -20,6 +20,10 @@ components:
           type: string
           example: "OK"
 
+    ErrorCode:
+      description: "Fejlkode for fejlet validering"
+      type: integer
+      example: 10908
 
     ErrorMessage:
       type: string

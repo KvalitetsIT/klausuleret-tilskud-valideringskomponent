@@ -20,6 +20,6 @@ public class ClauseDslUpdateModelMapper {
     public ClauseUpdateInput map(DslUpdateInput dsl) throws DslParserException {
         var dtoExpression = dslParser.parse(dsl.getDsl());
         var modelExpression = expressionDtoModelMapper.map(dtoExpression);
-        return new ClauseUpdateInput(modelExpression, dsl.getError());
+        return new ClauseUpdateInput(modelExpression, dsl.getErrorMessage());
     }
 }

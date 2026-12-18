@@ -24,6 +24,7 @@ public class ClauseModelDtoMapper implements Mapper<Clause, org.openapitools.mod
                 this.expressionModelMapper.map(entry.expression()),
                 entry.error().message(),
                 entry.uuid(),
+                entry.error().code(),
                 ClauseStatus.fromValue(entry.status().name()),
                 entry.createdBy(),
                 dateToOffsetDateTime(entry.createdTime())

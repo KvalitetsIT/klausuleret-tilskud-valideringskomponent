@@ -31,6 +31,6 @@ class ClauseDslDtoMapperTest {
 
         assertEquals(dslInput.getName(), result.getName());
         assertEquals(expression, result.getExpression());
-        assertEquals(dslInput.getError(), result.getError());
+        assertEquals(dslInput.getErrorMessage(), result.getErrorMessage());
     }
 }

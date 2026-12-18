@@ -485,7 +485,7 @@ components:
       required:
         - name
         - expression
-        - error
+        - errorMessage
       properties:
         name:
           type: string
@@ -493,7 +493,7 @@ components:
           example: "CHOL"
         expression:
           $ref: '#/components/schemas/Expression'
-        error:
+        errorMessage:
           $ref: './common.yaml#/components/schemas/ErrorMessage'
 
     ClauseOutput:
@@ -502,6 +502,7 @@ components:
         - type: object
           required:
             - uuid
+            - errorCode
             - status
             - createdBy
             - createdTime
@@ -511,8 +512,8 @@ components:
               format: uuid
               description: an unique id which addresses the single clause
               example: 3d1006d3-3d2a-4361-b9b2-8f255d2aeaae
-            error:
-              $ref: './common.yaml#/components/schemas/ErrorMessage'
+            errorCode:
+              $ref: './common.yaml#/components/schemas/ErrorCode'
             status:
               $ref: '#/components/schemas/ClauseStatus'
             createdBy:
@@ -688,9 +689,9 @@ components:
       type: object
       required:
         - dsl
-        - error
+        - errorMessage
       properties:
-        error:
+        errorMessage:
           $ref: './common.yaml#/components/schemas/ErrorMessage'
         dsl:
           $ref: '#/components/schemas/Dsl'
@@ -699,14 +700,14 @@ components:
       type: object
       required:
         - dsl
-        - error
+        - errorMessage
         - name
       properties:
         name:
           type: string
           description: "The name of the clause"
           example: "CHOL"
-        error:
+        errorMessage:
           $ref: './common.yaml#/components/schemas/ErrorMessage'
         dsl:
           $ref: '#/components/schemas/Dsl'
@@ -717,6 +718,7 @@ components:
         - type: object
           required:
             - uuid
+            - errorCode
             - status
             - createdBy
             - createdTime
@@ -726,8 +728,8 @@ components:
               description: An unique id which is used to address a single clause
               format: uuid
               example: 3d1006d3-3d2a-4361-b9b2-8f255d2aeaae
-            error:
-              $ref: './common.yaml#/components/schemas/ErrorMessage'
+            errorCode:
+              $ref: './common.yaml#/components/schemas/ErrorCode'
             status:
               $ref: '#/components/schemas/ClauseStatus'
             createdBy:

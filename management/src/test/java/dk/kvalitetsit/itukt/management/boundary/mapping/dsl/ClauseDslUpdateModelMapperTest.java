@@ -36,7 +36,7 @@ class ClauseDslUpdateModelMapperTest {
         Mockito.when(expressionDtoModelMapper.map(dtoExpression)).thenReturn(modelExpression);
 
         var updateInput = clauseDslUpdateModelMapper.map(dslUpdateInput);
-        var expected = new ClauseUpdateInput(modelExpression, dslUpdateInput.getError());
+        var expected = new ClauseUpdateInput(modelExpression, dslUpdateInput.getErrorMessage());
         assertEquals(expected, updateInput);
     }
 }

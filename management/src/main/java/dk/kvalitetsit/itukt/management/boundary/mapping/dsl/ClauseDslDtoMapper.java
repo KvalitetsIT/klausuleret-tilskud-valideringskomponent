@@ -14,6 +14,6 @@ public class ClauseDslDtoMapper {
 
     public ClauseInput map(DslInput dsl) throws DslParserException {
         var expression = dslParser.parse(dsl.getDsl());
-        return new ClauseInput(dsl.getName(), expression, dsl.getError());
+        return new ClauseInput(dsl.getName(), expression, dsl.getErrorMessage());
     }
 }

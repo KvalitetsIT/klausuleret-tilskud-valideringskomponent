@@ -24,8 +24,8 @@ class ClauseDslToCsvMapperFeatureTest {
 
     @Test
     void map_WithClauseEntries_ReturnsClausesAsCsv() {
-        var clause1 = new DslOutput("Clause1", "Error1", "DSL1", UUID.randomUUID(), ClauseStatus.ACTIVE, "User1", OffsetDateTime.now());
-        var clause2 = new DslOutput("Clause2", "Error2", "DSL2", UUID.randomUUID(), ClauseStatus.INACTIVE, "User2", OffsetDateTime.now());
+        var clause1 = new DslOutput("Clause1", "Error1", "DSL1", UUID.randomUUID(), 0, ClauseStatus.ACTIVE, "User1", OffsetDateTime.now());
+        var clause2 = new DslOutput("Clause2", "Error2", "DSL2", UUID.randomUUID(), 0, ClauseStatus.INACTIVE, "User2", OffsetDateTime.now());
 
         String csv = mapper.map(List.of(clause1, clause2));
 

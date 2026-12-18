@@ -28,7 +28,7 @@ public class MockFactory {
                         LÆGESPECIALE = "tandlæge"
                     )
                     """)
-            .error("message");
+            .errorMessage("message");
     private static final StringConditionEntity EXPRESSION_2_ENTITY = new StringConditionEntity(2L, Field.INDICATION, "C10BA03");
     private static final StringConditionEntity EXPRESSION_3_ENTITY = new StringConditionEntity(3L, Field.INDICATION, "C10BA02");
     private static final StringConditionEntity EXPRESSION_4_ENTITY = new StringConditionEntity(4L, Field.INDICATION, "C10BA05");
@@ -84,14 +84,14 @@ public class MockFactory {
     public static final ClauseOutput CLAUSE_1_OUTPUT = new ClauseOutput()
             .name("CHOL")
             .expression(EXPRESSION_1_DTO)
-            .uuid(UUID.randomUUID()).error("message")
+            .uuid(UUID.randomUUID()).errorMessage("message").errorCode(0)
             .status(ClauseStatus.DRAFT)
             .createdBy(USER_ID);
 
     public static final ClauseInput CLAUSE_1_INPUT = new ClauseInput()
             .name("CHOL")
             .expression(EXPRESSION_1_DTO)
-            .error("message");
+            .errorMessage("message");
 
     public static org.openapitools.client.model.ExistingDrugMedicationCondition createExistingDrugMedicationCondition(
             String atcCode,

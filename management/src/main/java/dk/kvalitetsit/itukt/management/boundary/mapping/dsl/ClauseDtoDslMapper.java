@@ -15,9 +15,10 @@ public class ClauseDtoDslMapper implements Mapper<ClauseOutput, DslOutput> {
     public DslOutput map(ClauseOutput entry) {
         return new DslOutput(
                 entry.getName(),
-                entry.getError(),
+                entry.getErrorMessage(),
                 this.expressionDslMapper.map(entry.getExpression()),
                 entry.getUuid(),
+                entry.getErrorCode(),
                 entry.getStatus(),
                 entry.getCreatedBy(),
                 entry.getCreatedTime()

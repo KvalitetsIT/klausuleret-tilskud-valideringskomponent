@@ -18,6 +18,6 @@ public class ClauseInputDtoModelMapper implements Mapper<org.openapitools.model.
     public ClauseInput map(org.openapitools.model.ClauseInput clauseInput) {
         var name = new Clause.Name(clauseInput.getName());
         var expression = expressionDtoModelMapper.map(clauseInput.getExpression());
-        return new ClauseInput(name, expression, clauseInput.getError());
+        return new ClauseInput(name, expression, clauseInput.getErrorMessage());
     }
 }

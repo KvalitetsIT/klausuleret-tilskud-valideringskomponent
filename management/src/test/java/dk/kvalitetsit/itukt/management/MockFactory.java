@@ -75,7 +75,8 @@ public class MockFactory {
             dk.kvalitetsit.itukt.common.model.BinaryExpression.Operator.OR,
             EXPRESSION_7_MODEL()
     );
-    public static final Clause CLAUSE_1_MODEL = new Clause(1L, new Clause.Name(CLAUSE_1_ENTITY.name()), CLAUSE_1_ENTITY.status(), CLAUSE_1_ENTITY.uuid(), new Clause.Error("message", 10800), EXPRESSION_1_MODEL, CLAUSE_1_ENTITY.createdBy(), CLAUSE_1_ENTITY.createdTime());
+    private static final Clause.Error CLAUSE_1_ERROR = new Clause.Error(CLAUSE_1_ENTITY.errorMessage(), CLAUSE_1_ENTITY.errorCode());
+    public static final Clause CLAUSE_1_MODEL = new Clause(1L, new Clause.Name(CLAUSE_1_ENTITY.name()), CLAUSE_1_ENTITY.status(), CLAUSE_1_ENTITY.uuid(), CLAUSE_1_ERROR, EXPRESSION_1_MODEL, CLAUSE_1_ENTITY.createdBy(), CLAUSE_1_ENTITY.createdTime());
 
     private static final IndicationCondition EXPRESSION_2_DTO = new IndicationCondition()
             .type(ExpressionType.INDICATION)
@@ -85,7 +86,7 @@ public class MockFactory {
             .operator(BinaryOperator.OR)
             .left(EXPRESSION_2_DTO)
             .right(EXPRESSION_7_DTO);
-    public static final ClauseOutput CLAUSE_1_OUTPUT = new ClauseOutput(CLAUSE_1_ENTITY.name(), EXPRESSION_1_DTO, CLAUSE_1_MODEL.error().message(), CLAUSE_1_MODEL.uuid(), mapStatus(CLAUSE_1_MODEL.status()), CLAUSE_1_MODEL.createdBy(), CLAUSE_1_MODEL.createdTime().toInstant().atOffset(ZoneOffset.UTC));
+    public static final ClauseOutput CLAUSE_1_OUTPUT = new ClauseOutput(CLAUSE_1_ENTITY.name(), EXPRESSION_1_DTO, CLAUSE_1_MODEL.error().message(), CLAUSE_1_MODEL.uuid(), CLAUSE_1_MODEL.error().code(), mapStatus(CLAUSE_1_MODEL.status()), CLAUSE_1_MODEL.createdBy(), CLAUSE_1_MODEL.createdTime().toInstant().atOffset(ZoneOffset.UTC));
     public static final ClauseInput CLAUSE_1_INPUT = new ClauseInput(CLAUSE_1_ENTITY.name(), EXPRESSION_1_DTO, CLAUSE_1_MODEL.error().message());
 
     public static String EXPRESSION_1_DSL = "(INDIKATION = C10BA03) eller (INDIKATION i C10BA02, C10BA05) og (AGE >= 13)";
@@ -93,8 +94,8 @@ public class MockFactory {
 
     // Note: This clause(CLAUSE_1_DSL) matches: clause_1_*
 
-    public static final DslInput CLAUSE_1_DSL_INPUT = new DslInput(CLAUSE_1_ENTITY.name(), "message", EXPRESSION_1_DSL);
-    public static final DslOutput CLAUSE_1_DSL_OUTPUT = new DslOutput(CLAUSE_1_ENTITY.name(), "message", CLAUSE_1_DSL_INPUT.getDsl(), CLAUSE_1_MODEL.uuid(), CLAUSE_1_OUTPUT.getStatus(), CLAUSE_1_MODEL.createdBy(), CLAUSE_1_OUTPUT.getCreatedTime());
+    public static final DslInput CLAUSE_1_DSL_INPUT = new DslInput(CLAUSE_1_ENTITY.name(), CLAUSE_1_ENTITY.errorMessage(), EXPRESSION_1_DSL);
+    public static final DslOutput CLAUSE_1_DSL_OUTPUT = new DslOutput(CLAUSE_1_ENTITY.name(), CLAUSE_1_ENTITY.errorMessage(), CLAUSE_1_DSL_INPUT.getDsl(), CLAUSE_1_MODEL.uuid(), CLAUSE_1_ENTITY.errorCode(), CLAUSE_1_OUTPUT.getStatus(), CLAUSE_1_MODEL.createdBy(), CLAUSE_1_OUTPUT.getCreatedTime());
 
     private static dk.kvalitetsit.itukt.common.model.BinaryExpression EXPRESSION_7_MODEL() {
         return new dk.kvalitetsit.itukt.common.model.BinaryExpression(
